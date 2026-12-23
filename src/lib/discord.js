@@ -73,6 +73,7 @@ export function discordCard({ item: i, info, tags, d, v, url, color }) {
   if (i.st !== 'ok') top.push(`**${status(i)[0]}**${i.note ? `: ${literal(i.note)}` : ''}`);
 
   const facts = (info?.f ?? []).map(([k, x]) => `**${literal(k)}:** ${inline(x).replace(/\n/g, ', ')}`);
+  if (i.r !== undefined && !i.t) facts.push(`**Nomad access:** ${i.r || 'None'}`);
   if (i.fits && !info?.f?.some(([k]) => /^eligib/i.test(k))) facts.push(`**Fits:** ${literal(i.fits)}`);
   const server = (i.g ?? []).map((g) => tags[g]).filter((t) => t?.k).map((t) => t.l);
   const from = i.src.map((s) => `${literal(book(s).t)}${s.p ? ` p. ${s.p.join(', ')}` : ''}`).join(', ');

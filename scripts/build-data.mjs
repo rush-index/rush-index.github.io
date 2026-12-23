@@ -115,6 +115,7 @@ const tagDefs = read('tags').tags.filter((t) => {
   } catch (e) { tagTrouble.push(`${t.label}: ${e.message}`); return false; }
 });
 for (const t of tagDefs) for (const n of t.names ?? []) if (!byName.has(norm(n))) tagTrouble.push(`${t.label}: no item called ${n}`);
+const subId = (g, s) => `${g}/${slugify(s)}`;
 const inAny = (it, list) => list?.some((c) => it.places.some(([g, s]) => c === g || c === `${g}/${slugify(s)}`));
 const flat = (s) => s.toLowerCase().replace(/-/g, '');
 const tagsFor = (it, own) => tagDefs.filter((t) => t.names?.some((n) => norm(n) === norm(it.name))
@@ -140,10 +141,22 @@ for (const [name, cost, upgrade] of setPrices.map((r) => r.map((c) => text(c.h))
 }
 if (!setPrices.length) priceTrouble.push('No price table under Purchasing Improvements in the server rules');
 
+// How high a Nomad's Moto rank must be for each vehicle and upgrade. Homebrew docs state their own.
+const access = Object.fromEntries(Object.entries(read('nomad')).filter(([c]) => c !== '_about').map(([c, l]) => [c, new Map(Object.entries(l).map(([n, r]) => [norm(n), r]))])), noAccess = [];
+for (const [c, l] of Object.entries(access)) for (const n of l.keys()) if (!items.some((it) => norm(it.name) === n && inAny(it, [c]))) tagTrouble.push(`nomad.json, ${c}: no item called ${n}`);
+function accessOf(it, own) {
+  const said = own?.f?.find(([k]) => /^(nomad access|moto rank)/i.test(k))?.[1].match(/\d+|n\/a/i)?.[0];
+  if (said) return +said || 0;
+  const c = it.places.map(([g, s]) => subId(g, s)).find((x) => access[x]);
+  if (!c) return null;
+  const r = access[c].get(norm(it.name)) ?? null;
+  if (r === null) noAccess.push(it.name);
+  return r;
+}
+
 // 8. Write it.
 const subs = {}; for (const [g] of GROUPS) subs[g] = [];
 for (const { group: g, sub: s } of rows) if (!subs[g].some((x) => x.label === s)) subs[g].push({ id: slugify(s), label: s });
-const subId = (g, s) => `${g}/${slugify(s)}`;
 const count = {}; const info = {}, noText = [], priceDiff = [], labels = []; let homebrew = 0;
 const outItems = items.map((it, i) => {
   const r = rule(it); count[r.status] = (count[r.status] ?? 0) + 1;
@@ -176,7 +189,8 @@ const outItems = items.map((it, i) => {
   }
   const g = r.status === 'banned' ? [] : tagsFor(it, info[it.slug]);
   const k = Object.fromEntries(it.places.map(([a, b]) => subId(a, b)).filter((c) => kinds[c]).map((c) => [c, kindOf(it, info[it.slug], c)]));
-  return { id: it.slug, n: it.name, ...(g.length && { g }), ...(Object.keys(k).length && { k }), in: it.places.map(([g, s]) => subId(g, s)), eb: it.cost.min, cost: it.cost.text, ...(it.cost.tier && { tier: it.cost.tier }), ...(it.cost.unit && { per: it.cost.unit }),
+  const nomad = accessOf(it, info[it.slug]);
+  return { id: it.slug, n: it.name, ...(nomad !== null && { r: nomad }), ...(g.length && { g }), ...(Object.keys(k).length && { k }), in: it.places.map(([g, s]) => subId(g, s)), eb: it.cost.min, cost: it.cost.text, ...(it.cost.tier && { tier: it.cost.tier }), ...(it.cost.unit && { per: it.cost.unit }),
     src: sources, ...(info[it.slug] && { t: 1 }), st: r.status, ...(r.note && { note: r.note }), ...(r.playersOnly && { players: 1 }), ...(it.foundational && { base: 1 }),
     ...((it.eligible || it.fits.length) && { fits: it.eligible ?? it.fits.join('; ') }), ...(targets[i].length && { on: targets[i].map((x) => items[x].slug) }), ...(mods[i].length && { mods: mods[i].map((x) => items[x].slug) }) };
 });
@@ -194,7 +208,7 @@ const STANDARD = { 5: 'Dirt Cheap', 10: 'Cheap', 20: 'Everyday', 50: 'Costly', 1
 const tiers = rows.filter((r) => r.cost.tier && STANDARD[r.cost.min] && STANDARD[r.cost.min] !== r.cost.tier).map((r) => `line ${r.line}: ${r.name}: ${r.cost.text} is marked ${r.cost.tier}, usually ${STANDARD[r.cost.min]}`);
 const section = (t, l) => `${t} (${l.length})\n${l.map((x) => `  ${x}`).join('\n')}\n`;
 const report = [`${rows.length} rows, ${items.length} items after folding repeats`, `Rulings: ${JSON.stringify(count)}`, `Homebrew items with their full text: ${Object.keys(info).length} of ${homebrew}`, '',
-  section('Server rules prices that found no item', priceTrouble), section('Homebrew entries missing from the index (add them there, or in data/corrections.json)', unlistedHb), section('Added by the site because the index is missing them', corrections.added.map((a) => `${a.name} (${a.source})`)), section('Official DLC items the index is missing (from data/new-dlc.json)', newDlc), section('Now in the index, so delete them from data/new-dlc.json', caughtUp), section('Tags or groups that need a fix (data/tags.json, data/kinds.json)', tagTrouble), section('Not in a group yet, shown under Other (data/kinds.json)', unsorted), section('Problems in the index', problems), section('Price and price category disagree', tiers), section('Index prices to update (the site already uses the homebrew doc\'s price)', priceDiff), section('Homebrew price labels that don\'t match the amount', labels), section('Homebrew items not found in their doc', noText), section('Hidden: removed from their doc but still in the index', hidden)].join('\n');
+  section('Server rules prices that found no item', priceTrouble), section('Homebrew entries missing from the index (add them there, or in data/corrections.json)', unlistedHb), section('Added by the site because the index is missing them', corrections.added.map((a) => `${a.name} (${a.source})`)), section('Official DLC items the index is missing (from data/new-dlc.json)', newDlc), section('Now in the index, so delete them from data/new-dlc.json', caughtUp), section('Tags or groups that need a fix (data/tags.json, data/kinds.json)', tagTrouble), section('Not in a group yet, shown under Other (data/kinds.json)', unsorted), section('Vehicles and upgrades with no Nomad access given (data/nomad.json)', noAccess), section('Problems in the index', problems), section('Price and price category disagree', tiers), section('Index prices to update (the site already uses the homebrew doc\'s price)', priceDiff), section('Homebrew price labels that don\'t match the amount', labels), section('Homebrew items not found in their doc', noText), section('Hidden: removed from their doc but still in the index', hidden)].join('\n');
 fs.writeFileSync('src/data/report.txt', report);
 console.log(report.split('\n').slice(0, 3).join('\n') + `\n${problems.length} problems, ${tiers.length + priceDiff.length} price mismatches (src/data/report.txt)`);
 for (const t of priceTrouble) console.log(`::warning::${t}`);

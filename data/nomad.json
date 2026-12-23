@@ -1,0 +1,27 @@
+{
+  "_about": "Nomad access of official vehicles, and the Moto rank official vehicle upgrades need. The index has no column for it. Read from the books. Homebrew ranks come from the homebrew docs instead. 0 means the book says N/A, so Nomads can't pick it.",
+  "vehicles/air-vehicles": {
+    "Aerozep": 9, "AV-4 Multipurpose Aerodyne": 7, "AV-9 Super Aerodyne": 9, "Gyrocopter": 1, "Helicopter": 5,
+    "Dayton TDT 004": 7, "SH-45 Patroller": 2, "SH-45 Patroller Law": 4, "Tanson Bellhop": 1, "Zetatech AeroCop": 10, "Zetatech AeroVox": 8, "Zetatech Destination": 6, "Zetatech Heracles": 10,
+    "SovOil Mi-60": 10, "Dayton M405 AdZep": 5, "Dayton Sky Queen": 0, "Militech F-152 Autocopter": 4
+  },
+  "vehicles/ground-vehicles": {
+    "Compact Groundcar": 1, "High Performance Groundcar": 5, "Roadbike": 1, "Super Groundcar": 9, "Superbike": 7,
+    "AmeriCar Econo Compact": 1, "AmeriCar Family Star Van": 2, "Diego Motors Chupacabra": 4, "Diego Motors Range Trike": 4, "The Grundy": 4, "The Harriet 100": 2, "The Harvey 100": 1, "The Harvey Merc": 4,
+    "Highway Master Artemis": 5, "Kaukaz Volkhov": 7, "Makigai Ebi": 1, "Militech Gorgon Security Van": 4, "Zacatzontli Pickup Truck": 4, "The Paladin 500": 8, "Quadra Thunder-X": 8, "Street King Combat Vehicle": 10,
+    "TetraCorp America MegaHauler": 10, "TetraCorp America Corporate Bus": 6, "Yang's Wheels Rickshaw": 2, "Zonda Molly 1K": 1, "Zonda Parallax Cybercycle™": 8, "Zonda Sliver": 4,
+    "AmeriCar Armadillo": 6, "New American Motors Ambunaught m2": 7, "TetraCorp America Luxus 15": 6, "Zonda R400 Trail": 1, "VMW Aerojeep": 6, "Zonda Metrocar": 1
+  },
+  "vehicles/sea-vehicles": {
+    "Cabin Cruiser": 7, "Jetski": 1, "Speedboat": 5, "Yacht": 9,
+    "Dinghy": 1, "Highland Defense Ullapool Raider": 6, "Hydrosubsidium Bimac": 4, "Thelas Tríaina Patrol Boat": 6, "Zetatech Moray": 6
+  },
+  "vehicles/unique-vehicles": { "Tanson JetBoy Hoverboard": 0 },
+  "vehicles/vehicle-upgrades": {
+    "Armored Chassis": 5, "Bulletproof Glass": 1, "Communications Center": 1, "NOS": 1, "Onboard Flamethrower": 1, "Onboard Machinegun": 1, "Seating Upgrade": 1, "Security Upgrade": 5, "Smuggling Upgrade": 1,
+    "Heavy Chassis": 1, "Onboard Rocket Pod": 5, "Vehicle Heavy Weapon Mount": 5, "Onboard Melee Weapon": 1, "Hover Upgrade": 5, "AV-4 Engine Upgrade": 7, "Combat Plow": 1,
+    "Enhanced Interface Plug Integration": 5, "Deployable Spike Strip": 1, "Housing Capacity": 1,
+    "Aerozep Selfsealing Gasbag": 7, "Hangar": 7, "Reinforced Hull/Tires": 1, "Sealed Environment": 1, "Submersible Upgrade": 5, "Titanic Hull": 7
+  },
+  "vehicles/vehicle-rooms": { "Luxury Vehicle Room": 5, "Complex Vehicle Room": 7 }
+}

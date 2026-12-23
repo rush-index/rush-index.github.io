@@ -230,3 +230,14 @@ test('DLC the index is missing is on the site, with its price, page and download
   }
   assert.equal(v.sourceUrl({ c: 'DL:TT', p: [3] }), `${d.books['DL:TT'].u}#page=3`);
 });
+test('vehicles and their upgrades say how much Nomad access they need', () => {
+  const v = helpers(d, '/'), at = (n, c) => d.items.find((i) => i.n === n && i.in.includes(c));
+  for (const i of d.items) if (i.r !== undefined) assert.ok(Number.isInteger(i.r) && i.r >= 0 && i.r <= 10, i.n);
+  const need = d.items.filter((i) => i.in.some((p) => /^vehicles\/(air-vehicles|ground-vehicles|sea-vehicles|vehicle-upgrades)$/.test(p)));
+  const without = need.filter((i) => i.r === undefined).map((i) => i.n);
+  assert.ok(without.length <= 5, without.join(', '));
+  // The core book prices upgrades by rank: 1,000eb at rank 1, 5,000eb above it.
+  for (const i of need) if (i.in.includes('vehicles/vehicle-upgrades') && i.src[0].c === 'CP:R') assert.equal(i.r === 1 ? 1000 : 5000, i.eb, i.n);
+  assert.equal(at('Bulletproof Glass', 'vehicles/vehicle-upgrades').r, 1); assert.equal(at('Bulletproof Glass', 'vehicles/bicycle-upgrades').r, undefined);
+  assert.ok(v.row(at('Helicopter', 'vehicles/air-vehicles')).includes('Nomad 5')); assert.ok(v.row(at('Dayton Sky Queen', 'vehicles/air-vehicles')).includes('No Nomad access'));
+});

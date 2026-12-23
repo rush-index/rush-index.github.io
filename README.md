@@ -28,6 +28,7 @@ Once a day the site copies the index, the server rules and the homebrew docs fro
 | Prices of homebrew items | The homebrew Google Doc. If the index has a different price, the site uses the doc's. |
 | Tags such as "How bioware works" or "Server rules: Cyberpets" | The text comes from the docs. `data/tags.json` decides which section each tag opens and which items get it. |
 | Groups inside long categories, such as Helicopters or Kevlar | `data/kinds.json`. Homebrew armor and vehicles sort themselves from their doc; other new items land in "Other" and are listed in `src/data/report.txt`. |
+| Nomad access of official vehicles and upgrades | `data/nomad.json`. Homebrew ones come from their doc. |
 | Homebrew items that were cut | Remove them from the doc and the index. Until the index catches up, list them under `removed` in `data/corrections.json`. |
 | Homebrew text | That item's homebrew Google Doc. Keep each item under its own heading, with the rules in italics. |
 | A new homebrew doc | Share it so anyone with the link can view, and link to it from the index |
