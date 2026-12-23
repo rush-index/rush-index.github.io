@@ -24,6 +24,7 @@ Once a day the site copies the index, the server rules and the homebrew docs fro
 | To change | Edit |
 | :-- | :-- |
 | Items and sources, and prices of official items | The index Google Doc |
+| New official DLC the index doesn't list yet | `data/new-dlc.json`. An item there drops out once the index lists it. |
 | Prices of homebrew items | The homebrew Google Doc. If the index has a different price, the site uses the doc's. |
 | Tags such as "How bioware works" or "Server rules: Cyberpets" | The text comes from the docs. `data/tags.json` decides which section each tag opens and which items get it. |
 | Groups inside long categories, such as Helicopters or Kevlar | `data/kinds.json`. Homebrew armor and vehicles sort themselves from their doc; other new items land in "Other" and are listed in `src/data/report.txt`. |

@@ -79,7 +79,7 @@ export function discordCard({ item: i, info, tags, d, v, url, color }) {
   const small = [...(server.length ? [`-# Server rules: ${literal(server.join(', '))}`] : []), `-# ${from}`];
 
   const link = hb ?? i.src.find((s) => book(s).u), to = link && v.sourceUrl(link);
-  const buttons = [{ type: 2, style: 5, label: 'Open in RUSH Index', url }, ...(to ? [{ type: 2, style: 5, label: `Open in ${book(link).t}`.slice(0, 80), url: to }] : [])];
+  const buttons = [{ type: 2, style: 5, label: 'Open in RUSH Index', url }, ...(to ? [{ type: 2, style: 5, label: `${isHomebrew(link.c) || /\.pdf$/i.test(book(link).u) ? 'Open in' : 'Download'} ${book(link).t}`.slice(0, 80), url: to }] : [])];
   const build = (body, cut) => ({ component: { type: 17, accent_color: parseInt(color.slice(1), 16), components: [
     { type: 10, content: top.join('\n') },
     ...(facts.length || body ? [{ type: 14 }] : []),

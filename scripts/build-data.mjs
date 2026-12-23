@@ -1,6 +1,6 @@
 // data/*  ->  src/data/index.json (what the site ships) + src/data/report.txt (things worth fixing in the doc)
 import fs from 'node:fs';
-import { parseIndex, docCost, norm, slugify, GROUPS } from './parse-index.mjs';
+import { parseIndex, parseCost, docCost, norm, slugify, GROUPS } from './parse-index.mjs';
 import { makeHomebrew, COST } from './homebrew.mjs';
 import { text } from './doc-html.mjs';
 
@@ -14,6 +14,20 @@ for (const a of corrections.added) {
   const at = rows.findLastIndex((r) => r.group === a.group && r.sub === a.sub);
   if (at < 0) throw new Error(`corrections.json adds ${a.name} to a section that doesn't exist: ${a.group}, ${a.sub}`);
   rows.splice(at + 1, 0, { line: 0, name: a.name, foundational: false, group: a.group, sub: a.sub, fits: null, eligible: null, cost: { min: null, text: null, tier: null, unit: null }, sources: [{ code: a.source, pages: [] }], added: true });
+}
+// Official DLC the index hasn't caught up with. Each item goes in alphabetical order within its section.
+const newDlc = [], caughtUp = [];
+for (const b of read('new-dlc').books) {
+  const code = Object.keys(books).find((c) => norm(books[c].title) === norm(b.title)) ?? b.code; // Use the index's own code once it has one.
+  books[code] ??= { title: b.title, url: b.url };
+  for (const [name, price, page, group, sub, unit] of b.items) {
+    if (rows.some((r) => norm(r.name) === norm(name))) { caughtUp.push(`${name} (${b.title})`); continue; }
+    const same = rows.flatMap((r, i) => (r.group === group && r.sub === sub ? [i] : []));
+    if (!same.length) throw new Error(`new-dlc.json puts ${name} in a section that doesn't exist: ${group}, ${sub}`);
+    const at = same.find((i) => norm(rows[i].name) > norm(name)) ?? same.at(-1) + 1;
+    rows.splice(at, 0, { line: 0, name, foundational: false, group, sub, fits: null, eligible: null, cost: { ...parseCost(price), unit: unit ?? null }, sources: [{ code, pages: [page] }], added: true });
+    newDlc.push(`${name} (${b.title})`);
+  }
 }
 for (const a of corrections.alsoIn) {
   const row = rows.find((r) => norm(r.name) === norm(a.name));
@@ -179,7 +193,7 @@ const STANDARD = { 5: 'Dirt Cheap', 10: 'Cheap', 20: 'Everyday', 50: 'Costly', 1
 const tiers = rows.filter((r) => r.cost.tier && STANDARD[r.cost.min] && STANDARD[r.cost.min] !== r.cost.tier).map((r) => `line ${r.line}: ${r.name}: ${r.cost.text} is marked ${r.cost.tier}, usually ${STANDARD[r.cost.min]}`);
 const section = (t, l) => `${t} (${l.length})\n${l.map((x) => `  ${x}`).join('\n')}\n`;
 const report = [`${rows.length} rows, ${items.length} items after folding repeats`, `Rulings: ${JSON.stringify(count)}`, `Homebrew items with their full text: ${Object.keys(info).length} of ${homebrew}`, '',
-  section('Server rules prices that found no item', priceTrouble), section('Homebrew entries missing from the index (add them there, or in data/corrections.json)', unlistedHb), section('Added by the site because the index is missing them', corrections.added.map((a) => `${a.name} (${a.source})`)), section('Tags or groups that need a fix (data/tags.json, data/kinds.json)', tagTrouble), section('Not in a group yet, shown under Other (data/kinds.json)', unsorted), section('Problems in the index', problems), section('Price and price category disagree', tiers), section('Index prices to update (the site already uses the homebrew doc\'s price)', priceDiff), section('Homebrew price labels that don\'t match the amount', labels), section('Homebrew items not found in their doc', noText), section('Hidden: removed from their doc but still in the index', hidden)].join('\n');
+  section('Server rules prices that found no item', priceTrouble), section('Homebrew entries missing from the index (add them there, or in data/corrections.json)', unlistedHb), section('Added by the site because the index is missing them', corrections.added.map((a) => `${a.name} (${a.source})`)), section('Official DLC items the index is missing (from data/new-dlc.json)', newDlc), section('Now in the index, so delete them from data/new-dlc.json', caughtUp), section('Tags or groups that need a fix (data/tags.json, data/kinds.json)', tagTrouble), section('Not in a group yet, shown under Other (data/kinds.json)', unsorted), section('Problems in the index', problems), section('Price and price category disagree', tiers), section('Index prices to update (the site already uses the homebrew doc\'s price)', priceDiff), section('Homebrew price labels that don\'t match the amount', labels), section('Homebrew items not found in their doc', noText), section('Hidden: removed from their doc but still in the index', hidden)].join('\n');
 fs.writeFileSync('src/data/report.txt', report);
 console.log(report.split('\n').slice(0, 3).join('\n') + `\n${problems.length} problems, ${tiers.length + priceDiff.length} price mismatches (src/data/report.txt)`);
 for (const t of priceTrouble) console.log(`::warning::${t}`);

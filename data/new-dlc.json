@@ -1,0 +1,55 @@
+{
+  "_about": "Official DLC the index doesn't list yet. Names, prices and pages only, never the book's text. The site skips an item here once the index lists one with the same name. Each item: name, price, page, group, section, and what the price is for if it isn't one item.",
+  "books": [
+    {
+      "code": "DL:Items", "title": "Everyday Items", "url": "https://talsorianstore.com/products/everyday-items-cyberpunk-red-november-2026",
+      "items": [
+        ["Bungee Cord", "10eb (Cheap)", 3, "gear", "General gear"],
+        ["Chop", "1eb (Dirt Cheap)", 3, "gear", "General gear", "plus the money loaded on it"],
+        ["Cigarettes (Generic)", "10eb (Cheap)", 3, "gear", "General gear", "per pack of 20"],
+        ["Cigarettes (Biotechnica)", "50eb (Costly)", 4, "gear", "General gear", "per pack of 20"],
+        ["Cigarillo (Nomad)", "", 4, "gear", "General gear"],
+        ["Continental Brands EndurU", "10eb (Cheap)", 4, "gear", "Foodstuffs"],
+        ["Cushions", "10eb (Cheap)", 4, "home", "Home accessories"],
+        ["Danshi Badgemaker", "500eb (Expensive)", 4, "gear", "General gear"],
+        ["DataTel Image Wallet", "20eb (Everyday)", 4, "gear", "General gear"],
+        ["DataTel Treasure", "10eb (Cheap)", 4, "gear", "General gear"],
+        ["Dinghy", "500eb (Expensive)", 4, "vehicles", "Sea vehicles"],
+        ["Foambag", "20eb (Everyday)", 5, "home", "Home accessories"],
+        ["Gun Cleaning Kit", "50eb (Costly)", 5, "gear", "General gear"],
+        ["Hammock", "50eb (Costly)", 5, "home", "Home accessories"],
+        ["IEC Micro-Mate Blender", "50eb (Costly)", 5, "home", "Home accessories"],
+        ["Kiroshi Multiscope", "100eb (Premium)", 5, "gear", "General gear"],
+        ["Lead's Autotan™", "20eb (Everyday)", 5, "gear", "General gear"],
+        ["Lead's Bodyfree Mask", "100eb (Premium)", 5, "fashion", "Clothing & accessories"],
+        ["Lead's Radiation Ring", "10eb (Cheap)", 5, "gear", "General gear"],
+        ["Microtech Trode Set", "20eb (Everyday)", 5, "netrunning", "Netrunning accessories"],
+        ["Militech Armor Patch Kit", "20eb (Everyday)", 6, "gear", "General gear"],
+        ["Petrochem SpeedFill", "50eb (Costly)", 6, "gear", "General gear"],
+        ["Portable Stove", "50eb (Costly)", 6, "gear", "General gear"],
+        ["Small Generator", "500eb (Expensive)", 6, "gear", "General gear"],
+        ["SovOil NeoChew", "5eb (Dirt Cheap)", 6, "gear", "Foodstuffs", "per pack of 10"],
+        ["WorldSat Newsdeck", "20eb (Everyday)", 6, "gear", "General gear"],
+        ["Zetatech Flopscreen", "100eb (Premium)", 6, "gear", "General gear"],
+        ["Zetatech Holotank", "100eb (Premium)", 6, "home", "Home accessories"]
+      ]
+    },
+    {
+      "code": "DL:12Prog", "title": "12 Days of Progmas", "url": "https://talsorianstore.com/products/12-days-of-progmas-cyberpunk-red-dlc-december-2026",
+      "items": [
+        ["Portal", "300eb (Premium)", 3, "netrunning", "Booster programs"],
+        ["Superballs", "200eb (Premium)", 3, "netrunning", "Booster programs"],
+        ["Reflector", "100eb (Premium)", 3, "netrunning", "Defender programs"],
+        ["Multishot", "200eb (Premium)", 4, "netrunning", "Attacker programs"],
+        ["Murphy", "100eb (Premium)", 4, "netrunning", "Attacker programs"],
+        ["Possessor", "300eb (Premium)", 4, "netrunning", "Attacker programs"],
+        ["Shadow", "100eb (Premium)", 4, "netrunning", "Attacker programs"],
+        ["Swarm", "100eb (Premium)", 4, "netrunning", "Attacker programs"],
+        ["Gremlin", "100eb (Premium)", 4, "netrunning", "Black ICE"],
+        ["Shade", "500eb (Expensive)", 5, "netrunning", "Black ICE"],
+        ["Typhoid Mary", "200eb (Premium)", 5, "netrunning", "Black ICE"],
+        ["Watcher", "100eb (Premium)", 5, "netrunning", "Black ICE"]
+      ]
+    }
+  ]
+}

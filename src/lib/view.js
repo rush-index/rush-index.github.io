@@ -6,6 +6,7 @@ const STATUS = {
   ok: ['', ''], // Allowed is assumed, so only the exceptions say anything.
   banned: ['Banned on RUSH', 'Banned'], unlisted: ['Ask staff first', 'Ask staff'],
 };
+const isPdf = (u) => /\.pdf$/i.test(u);
 export const isHomebrew = (c) => c.startsWith('RUSH:');
 
 export function helpers(d, base) {
@@ -19,10 +20,11 @@ export function helpers(d, base) {
   const pages = (p) => (p?.length ? `p. ${p.join(', ')}` : '');
   const sourceUrl = (s, page = s.p?.[0]) => {
     const u = d.books[s.c].u; if (!u) return null;
-    return isHomebrew(s.c) ? (s.a ? `${u}#heading=${s.a}` : u) : page ? `${u}#page=${page}` : u;
+    return isHomebrew(s.c) ? (s.a ? `${u}#heading=${s.a}` : u) : page && isPdf(u) ? `${u}#page=${page}` : u; // A store page can't open at a page.
   };
   const sourceHint = (s) => {
     if (isHomebrew(s.c)) return s.sec ? `RUSH homebrew. Opens at “${esc(s.sec)}”.` : s.a ? 'RUSH homebrew. Opens at this item.' : 'RUSH homebrew. Opens at the top, so search the doc for the name.';
+    if (d.books[s.c].u && !isPdf(d.books[s.c].u)) return `Free download from the R. Talsorian store.${s.p ? ` Look on page ${s.p.join(' and ')}.` : ''}`;
     if (d.books[s.c].u) return s.p ? `Free DLC. Opens at page ${s.p[0]}.` : 'Free DLC.';
     return s.p ? `Look on ${s.p.length > 1 ? 'pages' : 'page'} ${s.p.join(' and ')} of the book.` : 'Look in the book.';
   };
@@ -68,7 +70,7 @@ ${i.base ? '<p class="aside">Foundational cyberware. Options are installed into 
     const where = cat ? `<span class="in">${esc(cat)}</span>` : ''; // On phones the category shares the source's line.
     return `<li class="${i.st}"><a class="main" href="${itemUrl(i.id)}" data-item="${i.id}"${current ? ' aria-current="true"' : ''}><span class="name">${esc(i.n)}${flag ? ` <em>${flag}</em>` : ''}</span><span class="cat">${esc(cat)}</span><span class="cost num">${i.cost ? price(i) : '<small>No price</small>'}</span></a>${i.t && isHomebrew(s.c)
       ? `<a class="src hb" href="${itemUrl(i.id)}" data-item="${i.id}" tabindex="-1">${where}${label}</a>`
-      : u ? `<a class="src${isHomebrew(s.c) ? ' hb' : ''}" href="${esc(u)}" target="_blank" rel="noopener" title="Open the rules in ${esc(d.books[s.c].t)}">${where}${label}<i aria-hidden="true">↗</i></a>`
+      : u ? `<a class="src${isHomebrew(s.c) ? ' hb' : ''}" href="${esc(u)}" target="_blank" rel="noopener" title="${isHomebrew(s.c) || isPdf(d.books[s.c].u) ? 'Open the rules in' : 'Download'} ${esc(d.books[s.c].t)}">${where}${label}<i aria-hidden="true">↗</i></a>`
       : `<span class="src">${where}${label}</span>`}</li>`;
   }
 

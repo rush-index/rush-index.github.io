@@ -221,3 +221,12 @@ test('every item link has a Discord preview that Discord will accept, with the r
   assert.ok(cloth.includes('*A top and pants of Kevlar') && cloth.includes('worn at a time.*') && cloth.includes('**SP:** 7'));
   assert.equal(toBlocks('<p class="rule">Roll <strong>1d6*</strong>.</p><ol><li>One</li><li>Two</li></ol>').map((b) => (b.it ? `*${b.s}*` : b.s)).join('|'), '*Roll **1d6\\***.*|1. One|2. Two');
 });
+test('DLC the index is missing is on the site, with its price, page and download', () => {
+  const v = helpers(d, '/'), { books } = JSON.parse(fs.readFileSync('data/new-dlc.json', 'utf8'));
+  for (const b of books) for (const [name, price, page] of b.items) {
+    const i = get(name), s = i.src.find((x) => d.books[x.c].t === b.title);
+    assert.ok(s, name); assert.deepEqual(s.p, [page], name); assert.equal(i.cost ?? null, parseCost(price).text, name); assert.ok(!i.t, `${name} shows book text`);
+    if (d.books[s.c].u === b.url) { assert.equal(v.sourceUrl(s), b.url); assert.ok(v.detail(i, undefined, {}).includes(`Look on page ${page}.`), name); }
+  }
+  assert.equal(v.sourceUrl({ c: 'DL:TT', p: [3] }), `${d.books['DL:TT'].u}#page=3`);
+});
