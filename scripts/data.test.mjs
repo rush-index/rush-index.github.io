@@ -30,7 +30,7 @@ test('cross-links point at real items', () => {
 test('rulings match the server rules', () => {
   for (const [n, s] of [['Cyberbear™', 'banned'], ['Obsidian Ocelot™', 'banned'], ['Cyberwolf™', 'ok'], ['HI Drink Master 5000', 'ok'], ['Shining Finger', 'ok'], ['VIC Jammer', 'ok'],
     ['Hammered Ind Cyberliver', 'ok'], ['Rocklin MIRD113 Gun Hand', 'ok'], ['Animal Behavior Chip', 'ok'], ['Signal Jammer', 'ok'], ['Bad Touch', 'banned'], ['Neuroport', 'banned'], ['Morale Boost', 'banned'],
-    ['Punknaught Core', 'banned'], ['HusTool', 'ok'], ['Dayton M405 AdZep', 'ok'], ['Slam Dance Ballistic Harpoon', 'ok'], ['Garage', 'ok'], ['Roller Derby Skates', 'unlisted'], ['Heavy Pistol', 'ok']])
+    ['Punknaught Core', 'banned'], ['HusTool', 'ok'], ['Dayton M405 AdZep', 'ok'], ['Slam Dance Ballistic Harpoon', 'ok'], ['Garage', 'ok'], ['Roller Derby Skates', 'unlisted'], ['Heavy Pistol', 'ok'], ['Chop', 'ok']])
     assert.equal(get(n).st, s, n);
   for (const i of d.items) if (i.src.some((s) => s.c.startsWith('RUSH:'))) assert.equal(i.st, 'ok', i.n);
 });

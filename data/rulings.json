@@ -1,5 +1,5 @@
 {
-  "_about": "What the RUSH server rules allow. Edit this when the rules change. status: ok = allowed, banned = not allowed for players. Special rules for an allowed item go in tags.json. playersOnly = players can't buy it but GMs can use it; it shows as 'Banned for players', without a link to the server rules because they don't mention it yet. Item names must match the index. A source missing from 'sources' shows as 'Not covered, ask staff'.",
+  "_about": "What the RUSH server rules allow. Edit this when the rules change. status: ok = allowed, banned = not allowed for players. Special rules for an allowed item go in tags.json. playersOnly = players can't buy it but GMs can use it; it shows as 'Banned for players', without a link to the server rules because they don't mention it yet. DL:Items was approved by staff in December 2026, before the server rules listed it. Item names must match the index. A source missing from 'sources' shows as 'Not covered, ask staff'.",
   "asOf": "October 2026",
   "sources": {
     "CP:R": "ok", "BC": "ok", "MC": "ok", "DGD": "ok",
@@ -11,6 +11,7 @@
     "DL:12Veh": "ok", "DL:AAA": "ok", "DL:WG": "ok",
     "DL:YNBF": "ok",
     "DL:Home": "ok",
+    "DL:Items": "ok",
     "T:Hope": { "status": "unlisted", "note": "This comes from a published adventure. The server rules ban nonstandard items from adventures unless they say otherwise, so check with staff before buying it." },
     "T:Street": { "status": "unlisted", "note": "This comes from a published adventure. The server rules ban nonstandard items from adventures unless they say otherwise, so check with staff before buying it." },
     "DL:Punk": { "status": "banned", "note": "The Dreaded Punknaught is banned." },

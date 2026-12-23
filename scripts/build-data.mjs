@@ -20,6 +20,7 @@ const newDlc = [], caughtUp = [];
 for (const b of read('new-dlc').books) {
   const code = Object.keys(books).find((c) => norm(books[c].title) === norm(b.title)) ?? b.code; // Use the index's own code once it has one.
   books[code] ??= { title: b.title, url: b.url };
+  if (rulings.sources[b.code]) rulings.sources[code] ??= rulings.sources[b.code]; // Keep the ruling if the index picks another code.
   for (const [name, price, page, group, sub, unit] of b.items) {
     if (rows.some((r) => norm(r.name) === norm(name))) { caughtUp.push(`${name} (${b.title})`); continue; }
     const same = rows.flatMap((r, i) => (r.group === group && r.sub === sub ? [i] : []));
